@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Library API MVP",
+    "_postman_id": "b7b8d4b2-0000-4c5b-9b3f-1234567890ab",
+    "description": "Coleção de testes para o MVP da Biblioteca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Aluno - Cadastro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\": \"Novo Aluno\", \"ra\": \"RA9999\", \"email\": \"novo@ex.com\", \"telefone\": \"11999990099\"}"
+        },
+        "url": "{{baseUrl}}/aluno/cadastro"
+      }
+    },
+    {
+      "name": "Aluno - Livros Disponíveis",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/aluno/livros/disponiveis"
+      }
+    },
+    {
+      "name": "Aluno - Pontuação (por RA)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/aluno/pontuacao?ra=RA1001"
+      }
+    },
+    {
+      "name": "Totem - Retirada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ra\": \"RA1001\", \"livro_id\": 1}"
+        },
+        "url": "{{baseUrl}}/totem/retirada"
+      }
+    },
+    {
+      "name": "Totem - Devolução (por RA + livro_id)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ra\": \"RA1002\", \"livro_id\": 3}"
+        },
+        "url": "{{baseUrl}}/totem/devolucao"
+      }
+    },
+    {
+      "name": "Bibliotecário - Cadastrar Livro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\": \"Redes de Computadores\", \"autor\": \"Tanenbaum\", \"ano_publicacao\": 2011, \"editora\": \"Pearson\"}"
+        },
+        "url": "{{baseUrl}}/bibliotecario/livros"
+      }
+    },
+    {
+      "name": "Bibliotecário - Listar Livros (todos)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bibliotecario/livros"
+      }
+    },
+    {
+      "name": "Bibliotecário - Listar Livros (disponíveis)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bibliotecario/livros?somenteDisponiveis=true"
+      }
+    },
+    {
+      "name": "Bibliotecário - Listar Empréstimos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bibliotecario/emprestimos"
+      }
+    },
+    {
+      "name": "Bibliotecário - Ranking (6m)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bibliotecario/ranking?limit=20"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
